@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalshi EV Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <h1>Kalshi EV</h1>
+      </div>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <main class="popup-main">
+      <!-- Status Section -->
+      <section class="status-section">
+        <h2>Status</h2>
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-label">Mode</span>
+            <span class="status-value" id="mode-status">Loading...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Last Refresh</span>
+            <span class="status-value" id="last-refresh">Never</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Cached Games</span>
+            <span class="status-value" id="cached-count">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="settings-section">
+        <h2>Settings</h2>
+        <div class="settings-card">
+          <div class="form-group">
+            <label for="api-key">The Odds API Key</label>
+            <input type="password" id="api-key" placeholder="Enter your API key">
+            <small>Get a FREE key at <a href="https://the-odds-api.com/" target="_blank">the-odds-api.com</a> (500
+              req/month)</small>
+          </div>
+
+          <div class="form-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="debug-mode">
+              <span>Enable Debug Logging</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions Section -->
+      <section class="actions-section">
+        <button class="btn btn-primary" id="save-btn">
+          <span class="btn-icon">💾</span>
+          Save Settings
+        </button>
+        <button class="btn btn-secondary" id="refresh-btn">
+          <span class="btn-icon">↻</span>
+          Refresh Data
+        </button>
+        <button class="btn btn-tertiary" id="clear-cache-btn">
+          <span class="btn-icon">🗑️</span>
+          Clear Cache
+        </button>
+      </section>
+
+      <!-- Message Display -->
+      <div class="message-container" id="message-container"></div>
+    </main>
+
+    <footer class="popup-footer">
+      <p>Navigate to <a href="https://kalshi.com/browse" target="_blank">Kalshi</a> to see EV calculations</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
